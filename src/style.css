@@ -1,0 +1,245 @@
+:root {
+  --bg-color: #0d1117; /* Github Dim */
+  --text-color: #c9d1d9;
+  --text-subtle: #8b949e;
+  --primary: #58a6ff;
+  --success: #2ea043;
+  --error: #da3633;
+  --caret-color: #58a6ff;
+  --code-bg: #161b22;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Prevent scrolling if possible */
+}
+
+#app {
+  width: 100%;
+  max-width: 900px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+header {
+  text-align: center;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.subtitle {
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+}
+
+#game-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Typing Area */
+.code-block {
+  background-color: var(--code-bg);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 2rem;
+  font-family: var(--font-mono);
+  font-size: 1.5rem; /* Large readable text */
+  line-height: 1.6;
+  width: 100%;
+  min-height: 200px;
+  position: relative;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: text;
+  white-space: pre-wrap; /* Preserve spaces */
+  word-break: break-word;
+  transition: border-color 0.2s;
+}
+
+.code-block:focus-within {
+  border-color: var(--text-subtle);
+  outline: none;
+}
+
+/* Character States */
+.char {
+  color: var(--text-subtle); /* Untyped state */
+  position: relative;
+}
+
+.char.correct {
+  color: var(--text-color);
+}
+
+.char.incorrect {
+  color: var(--error);
+  text-decoration: underline;
+}
+
+/* Caret handled by .char.current */
+.char.current {
+   border-left: 2px solid var(--caret-color);
+   margin-left: -1px; /* Adjust for border width */
+   animation: blink 1s step-end infinite;
+}
+
+/* Global Caret state if calculating position manually */
+#caret.active {
+  display: block;
+}
+
+@keyframes blink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: var(--caret-color); }
+}
+
+/* Hidden Input */
+#hidden-input {
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  height: 0;
+  width: 0;
+  pointer-events: none; /* Actually we need pointer events for mobile? No, we focus it via JS click on container */
+}
+
+/* Results */
+#results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+#results.hidden {
+  display: none;
+}
+
+.result-card {
+  display: flex;
+  gap: 3rem;
+  background: var(--code-bg);
+  padding: 1.5rem 3rem;
+  border-radius: 8px;
+  border: 1px solid var(--success);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat .value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.primary-btn {
+  background-color: var(--primary);
+  color: #000; /* Contrast */
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    filter 0.2s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.1);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+#instructions {
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  margin-top: -1rem;
+  transition: opacity 0.3s;
+}
+
+#instructions.hidden {
+  opacity: 0;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+footer {
+  margin-top: auto;
+  color: var(--text-subtle);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}

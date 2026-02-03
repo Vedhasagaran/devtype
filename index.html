@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevType | Developer Context Typing Test</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1 class="logo">Dev<span class="highlight">Type</span></h1>
+      <p class="subtitle">Typing practice for developers</p>
+    </header>
+
+    <main>
+      <div id="game-container">
+        <div id="results" class="hidden">
+          <div class="result-card">
+            <div class="stat">
+              <span class="label">WPM</span>
+              <span class="value" id="wpm">0</span>
+            </div>
+            <div class="stat">
+              <span class="label">Accuracy</span>
+              <span class="value" id="accuracy">100%</span>
+            </div>
+          </div>
+          <button id="restart-btn" class="primary-btn">Next Challenge</button>
+        </div>
+
+        <!-- The main typing area -->
+        <div id="typing-area" class="code-block">
+          <!-- Spans will be injected here -->
+          <div id="text-display">Starting...</div>
+        </div>
+
+        <div id="instructions" class="fade-in">
+          Start typing to begin...
+        </div>
+
+        <!-- Hidden input to capture mobile/all keystrokes if needed -->
+        <input type="text" id="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+    </main>
+
+    <footer>
+      <p>&lt;/&gt; with focus</p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
