@@ -12,6 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 
 <body>
@@ -19,10 +20,23 @@
     <header>
       <h1 class="logo">Dev<span class="highlight">Type</span></h1>
       <p class="subtitle">Typing practice for developers</p>
+
+      <div class="controls">
+        <select id="category-select" class="category-select">
+          <option value="dev-basics">Dev Basics</option>
+          <option value="ai-prompts">AI Prompts</option>
+        </select>
+      </div>
     </header>
 
     <main>
       <div id="game-container">
+        <!-- The main typing area -->
+        <div id="typing-area" class="code-block">
+          <!-- Spans will be injected here -->
+          <div id="text-display">Starting...</div>
+        </div>
+
         <div id="results" class="hidden">
           <div class="result-card">
             <div class="stat">
@@ -35,12 +49,6 @@
             </div>
           </div>
           <button id="restart-btn" class="primary-btn">Next Challenge</button>
-        </div>
-
-        <!-- The main typing area -->
-        <div id="typing-area" class="code-block">
-          <!-- Spans will be injected here -->
-          <div id="text-display">Starting...</div>
         </div>
 
         <div id="instructions" class="fade-in">

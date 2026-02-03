@@ -59,6 +59,27 @@ header {
   font-size: 0.9rem;
 }
 
+.controls {
+    margin-top: 1rem;
+}
+
+.category-select {
+    background: var(--code-bg);
+    color: var(--text-color);
+    border: 1px solid #30363d;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.category-select:hover, .category-select:focus {
+    border-color: var(--primary);
+}
+
 #game-container {
   width: 100%;
   position: relative;
